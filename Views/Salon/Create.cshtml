@@ -1,0 +1,22 @@
+@model Salon
+@{
+    ViewData["Title"] = "Salon Ekle";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2>Yeni Salon</h2>
+            <form method="post">
+                <div class="mb-3">
+                    <label>Salon Adi</label>
+                    <input asp-for="Ad" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Kapasite</label>
+                    <input asp-for="Kapasite" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-danger-custom w-100">Kaydet</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@model List<Bilet>
+@{
+    ViewData["Title"] = "Biletlerim";
+}
+<h2 class="mb-4"><i class="bi bi-tickets" style="color:#e50914"></i> Biletlerim</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henuz biletiniz bulunmuyor.</div>
+}
+<div class="row g-3">
+    @foreach (var b in Model)
+    {
+        <div class="col-md-6">
+            <div class="ticket-card">
+                <div class="row">
+                    <div class="col-8">
+                        <h5>@b.Seans?.Film?.Ad</h5>
+                        <p><i class="bi bi-building"></i> @b.Seans?.Salon?.Ad</p>
+                        <p><i class="bi bi-calendar"></i> @b.Seans?.Tarih.ToShortDateString() @b.Seans?.BaslangicSaati</p>
+                        <p><i class="bi bi-seat"></i> Koltuk No: <strong>@b.KoltukNo</strong></p>
+                        <p><small class="text-muted">Alinma: @b.AlisTarihi.ToString("dd.MM.yyyy HH:mm")</small></p>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="bi bi-qr-code display-4" style="color:#e50914"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

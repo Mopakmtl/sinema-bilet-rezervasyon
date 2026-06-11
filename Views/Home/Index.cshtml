@@ -1,0 +1,38 @@
+@model List<Film>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+<div class="hero-section text-center">
+    <h1 class="display-4 fw-bold">Sinema Bilet Rezervasyon</h1>
+    <p class="lead">Vizyondaki filmleri kesfet, koltuğunu sec, biletini al!</p>
+</div>
+
+<h2 class="mb-4"><i class="bi bi-play-circle" style="color:#e50914"></i> Vizyondaki Filmler</h2>
+<div class="row g-4">
+    @foreach (var film in Model)
+    {
+        <div class="col-md-4">
+            <div class="card">
+                @if (!string.IsNullOrEmpty(film.AfisUrl))
+                {
+                    <img src="@film.AfisUrl" class="card-img-top" alt="@film.Ad">
+                }
+                else
+                {
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="background:#2d2d44;">
+                        <i class="bi bi-film display-1" style="color:#e50914"></i>
+                    </div>
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@film.Ad</h5>
+                    <p class="card-text">
+                        <span class="badge bg-secondary">@film.Tur</span>
+                        <span class="badge bg-info">@film.Sure dk</span>
+                        <span class="badge bg-warning text-dark">@film.Yonetmen</span>
+                    </p>
+                    <a href="@Url.Action("SatinAl", "Bilet", new { filmId = film.Id })" class="btn btn-danger-custom w-100">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

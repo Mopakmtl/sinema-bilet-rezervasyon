@@ -1,0 +1,79 @@
+@model List<Seans>
+@{
+    ViewData["Title"] = "Bilet Al";
+}
+
+<div class="mb-4">
+    <h2><i class="bi bi-ticket-perforated" style="color:#e50914"></i> Bilet Satin Al</h2>
+</div>
+
+<div class="card p-3 mb-4">
+    <form method="get" class="row">
+        <div class="col-md-4">
+            <select name="filmId" class="form-control" onchange="this.form.submit()">
+                <option value="">Film Secin</option>
+                @foreach (var f in ViewBag.Filmler)
+                {
+                    <option value="@f.Id" selected="@(ViewBag.SecilenFilm?.ToString() == f.Id.ToString())">@f.Ad</option>
+                }
+            </select>
+        </div>
+    </form>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-3 mb-4">
+        @foreach (var seans in Model)
+        {
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>@seans.Film?.Ad</h5>
+                    <p>@seans.Salon?.Ad - @seans.Tarih.ToShortDateString() @seans.BaslangicSaati</p>
+                    @{
+                        var satilanlar = ViewBag.SatilmisKoltuklar as IEnumerable<dynamic>;
+                        var satilanKoltuklar = satilanlar?.Where(s => s.SeansId == seans.Id).Select(s => (int)s.KoltukNo).ToList() ?? new List<int>();
+                        var kapasite = seans.Salon?.Kapasite ?? 30;
+                        var satilanSayisi = satilanKoltuklar.Count;
+                    }
+                    <p class="text-muted">Dolu: @satilanSayisi / @kapasite</p>
+
+                    <div class="screen mb-3"></div>
+                    <form method="post" action="@Url.Action("SatinAl")" class="seat-selection-form">
+                        <input type="hidden" name="seansId" value="@seans.Id" />
+                        <div class="seat-map">
+                            @for (int i = 1; i <= kapasite; i++)
+                            {
+                                var isOccupied = satilanKoltuklar.Contains(i);
+                                <div class="seat @(isOccupied ? "occupied" : "")" data-koltuk="@i" onclick="selectSeat(this, '@seans.Id')">
+                                    @i
+                                </div>
+                            }
+                        </div>
+                        <input type="hidden" name="koltukNo" class="selected-koltuk" value="" />
+                        <button type="submit" class="btn btn-danger-custom w-100 mt-3" id="submitBtn-@seans.Id" disabled>Secili Koltugu Al</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (ViewBag.SecilenFilm != null)
+{
+    <div class="alert alert-info">Bu film icin aktif seans bulunamadi.</div>
+}
+
+@section Scripts {
+    <script>
+        function selectSeat(element, seansId) {
+            const form = element.closest('.seat-selection-form');
+            const seats = form.querySelectorAll('.seat:not(.occupied)');
+            seats.forEach(s => s.classList.remove('selected'));
+            if (!element.classList.contains('occupied')) {
+                element.classList.add('selected');
+                form.querySelector('.selected-koltuk').value = element.dataset.koltuk;
+                form.querySelector('button[type="submit"]').disabled = false;
+            }
+        }
+    </script>
+}

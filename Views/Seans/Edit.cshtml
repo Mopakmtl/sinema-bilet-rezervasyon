@@ -1,0 +1,35 @@
+@model Seans
+@{
+    ViewData["Title"] = "Seans Duzenle";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2>Seans Duzenle</h2>
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label>Film</label>
+                    <select asp-for="FilmId" class="form-control" required>
+                        @foreach (var f in ViewBag.Filmler) { <option value="@f.Id">@f.Ad</option> }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Salon</label>
+                    <select asp-for="SalonId" class="form-control" required>
+                        @foreach (var s in ViewBag.Salonlar) { <option value="@s.Id">@s.Ad</option> }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Tarih</label>
+                    <input asp-for="Tarih" type="date" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Baslangic Saati</label>
+                    <input asp-for="BaslangicSaati" type="time" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-danger-custom w-100">Guncelle</button>
+            </form>
+        </div>
+    </div>
+</div>
